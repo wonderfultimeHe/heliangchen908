@@ -68,6 +68,13 @@ h1 { font-size: clamp(32px, 4.5vw, 54px); line-height: 1.25; margin-top: 5px; }
 .hlc_zoomrow output { font: 700 22px Georgia,serif; font-variant-numeric: tabular-nums; }
 .hlc_zoomtools { margin: 12px 0; gap: 8px; }
 .hlc_zoomtools button:last-child { border-radius: 22px; padding: 0 16px; font-size: 14px; }
+.hlc_draw_photo { aspect-ratio: 1; align-self: center; background: url("img/food-atlas.webp") center / 100% 100% no-repeat; }
+.hlc_draw_photo.hlc_picked { background-size: 200% 200%; }
+.hlc_draw_actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 18px 0 10px; }
+.hlc_draw_actions button { min-height: 44px; padding: 8px 15px; border: 1px solid var(--hlc_ink); border-radius: 4px; background: transparent; }
+.hlc_draw_actions button:first-child { background: var(--hlc_ink); color: #fffdf1; }
+.hlc_draw_actions button:disabled { opacity: .58; cursor: default; }
+.hlc_dish_link { color: var(--hlc_red); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 720px) {
     .hlc_shell { width: calc(100% - 32px); }
     .hlc_bar_inner { min-height: 54px; }
@@ -88,6 +95,10 @@ h1 { font-size: clamp(32px, 4.5vw, 54px); line-height: 1.25; margin-top: 5px; }
     .hlc_tiles { grid-template-columns: 1fr 1fr; }
     .hlc_tile { gap: 8px; }
     .hlc_thumb { width: 40px; }
+}
+@media (max-width: 430px) {
+    .hlc_draw_photo { width: min(100%, 230px); margin: 18px auto 0; border-radius: 4px; }
+    nav { gap: 9px; }
 }
 @media (prefers-reduced-motion: no-preference) {
     .hlc_layer.hlc_animated { transition: transform .25s ease-out; }

@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- 何良辰 24001010908 · 设备传感器 · 摇一摇抽今日菜谱 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>摇一摇抽菜谱 · 风味手记</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="mobile-food.css">
+    <script src="js/mobile-food.js" defer></script>
+    <script src="js/mobile-sensor.js" defer></script>
+</head>
+<body>
+    <header class="hlc_bar"><div class="hlc_shell hlc_bar_inner">
+        <a class="hlc_brand" href="mobile-gesture.html"><span class="hlc_seal" aria-hidden="true">食</span>风味手记</a>
+        <nav aria-label="主导航"><a href="mobile-gesture.html">美食图鉴</a><a href="mobile-zoom.html">图片查看器</a><a href="mobile-sensor.html" aria-current="page">摇一摇</a></nav>
+    </div></header>
+    <main class="hlc_shell">
+        <header class="hlc_heading"><div><p class="hlc_kicker" lang="en">DAILY DISH</p><h1>摇一摇抽菜谱</h1></div></header>
+        <section class="hlc_viewer hlc_draw" aria-label="抽取今日菜谱">
+            <div class="hlc_draw_photo" id="hlc_draw_photo" role="img" aria-label="四道候选菜品"></div>
+            <div class="hlc_viewinfo">
+                <p class="hlc_origin" id="hlc_origin">今日菜谱</p>
+                <h2 id="hlc_name" aria-live="polite">今天吃什么？</h2>
+                <p class="hlc_intro" id="hlc_intro">摇一摇手机，从四道地方菜中抽出今天的一道。</p>
+                <a class="hlc_dish_link" id="hlc_dish_link" hidden>查看这道菜 ↗</a>
+                <div class="hlc_draw_actions">
+                    <button type="button" id="hlc_enable">开启摇一摇</button>
+                    <button type="button" id="hlc_manual">点我抽一次</button>
+                </div>
+                <p class="hlc_hint" id="hlc_motion_status" role="status">点击开启，按手机提示允许运动访问。</p>
+            </div>
+        </section>
+    </main>
+    <footer class="hlc_shell hlc_footer"><span>风味手记 · 何良辰</span><a href="index.html#catalog">返回课堂目录 ↗</a></footer>
+</body>
+</html>
