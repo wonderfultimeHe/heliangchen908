@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- 何良辰 24001010908 · 移动端触摸事件 · 手势卡片 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>美食图鉴 · 风味手记</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="mobile-food.css">
+    <script src="js/mobile-food.js" defer></script>
+    <script src="js/mobile-gesture.js" defer></script>
+</head>
+<body>
+    <header class="hlc_bar"><div class="hlc_shell hlc_bar_inner">
+        <a class="hlc_brand" href="mobile-gesture.html"><span class="hlc_seal" aria-hidden="true">食</span>风味手记</a>
+        <nav aria-label="主导航"><a href="mobile-gesture.html" aria-current="page">美食图鉴</a><a id="hlc_nav_zoom" href="mobile-zoom.html">图片查看器</a></nav>
+    </div></header>
+    <main class="hlc_shell">
+        <header class="hlc_heading"><div><p class="hlc_kicker" lang="en">CHINESE FOOD ATLAS</p><h1>中华美食图鉴</h1></div>
+            <p class="hlc_hint">左右滑动卡片，翻阅四道地方菜。</p></header>
+        <section class="hlc_card" id="hlc_card" aria-label="当前菜品" tabindex="0">
+            <div class="hlc_photo" id="hlc_photo" role="img" aria-label="麻婆豆腐"></div>
+            <div class="hlc_detail" id="hlc_detail">
+                <p class="hlc_origin" id="hlc_origin"></p>
+                <h2 id="hlc_name"></h2>
+                <p class="hlc_english" id="hlc_english" lang="en"></p>
+                <p class="hlc_intro" id="hlc_intro"></p>
+                <dl class="hlc_facts"><div><dt>主要食材</dt><dd id="hlc_ingredients"></dd></div><div><dt>风味</dt><dd id="hlc_flavor"></dd></div></dl>
+                <a class="hlc_viewlink" id="hlc_open" href="mobile-zoom.html">查看菜品大图 <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+        <div class="hlc_paging"><p class="hlc_hint" id="hlc_message" role="status"></p>
+            <div class="hlc_controls"><button type="button" id="hlc_prev" aria-label="上一道">←</button><span id="hlc_count" aria-live="polite"></span><button type="button" id="hlc_next" aria-label="下一道">→</button></div>
+        </div>
+        <section class="hlc_directory" aria-labelledby="hlc_directory_title"><h2 id="hlc_directory_title">菜品目录</h2><div class="hlc_tiles" id="hlc_tiles"></div></section>
+    </main>
+    <footer class="hlc_shell hlc_footer"><span>风味手记 · 何良辰</span><a href="index.html#catalog">返回课堂目录 ↗</a></footer>
+</body>
+</html>

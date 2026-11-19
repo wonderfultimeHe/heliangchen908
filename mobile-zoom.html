@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- 何良辰 24001010908 · 移动端触摸事件 · 图片查看器 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图片查看器 · 风味手记</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="mobile-food.css">
+    <script src="js/mobile-food.js" defer></script>
+    <script src="js/mobile-zoom.js" defer></script>
+</head>
+<body>
+    <header class="hlc_bar"><div class="hlc_shell hlc_bar_inner">
+        <a class="hlc_brand" href="mobile-gesture.html"><span class="hlc_seal" aria-hidden="true">食</span>风味手记</a>
+        <nav aria-label="主导航"><a id="hlc_back" href="mobile-gesture.html">美食图鉴</a><a href="mobile-zoom.html" aria-current="page">图片查看器</a></nav>
+    </div></header>
+    <main class="hlc_shell">
+        <header class="hlc_heading"><div><p class="hlc_kicker" lang="en">PHOTO VIEWER</p><h1>图片查看器</h1></div><p class="hlc_hint">双指缩放请用手机打开。</p></header>
+        <section class="hlc_viewer" aria-label="菜品图片与缩放工具">
+            <div class="hlc_stage" id="hlc_stage" tabindex="0" aria-label="图片操作区域，可用方向键平移放大后的图片">
+                <div class="hlc_layer" id="hlc_layer" role="img"></div>
+            </div>
+            <div class="hlc_viewinfo">
+                <p class="hlc_origin" id="hlc_origin"></p><h2 id="hlc_name"></h2><p class="hlc_intro" id="hlc_intro"></p>
+                <div class="hlc_zoomrow"><span>缩放比例</span><output id="hlc_scale" aria-live="off">1.00×</output></div>
+                <div class="hlc_controls hlc_zoomtools"><button type="button" id="hlc_minus" aria-label="缩小">−</button><button type="button" id="hlc_plus" aria-label="放大">＋</button><button type="button" id="hlc_reset">还原</button></div>
+                <p class="hlc_hint">双指张合调整倍率，双击切换原图与两倍视图。放大后可拖动图片查看细节。</p>
+                <a class="hlc_viewlink" id="hlc_return" href="mobile-gesture.html">返回当前菜品 <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+    <footer class="hlc_shell hlc_footer"><span>风味手记 · 何良辰</span><a href="index.html#catalog">返回课堂目录 ↗</a></footer>
+</body>
+</html>

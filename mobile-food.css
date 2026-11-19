@@ -1,0 +1,94 @@
+/* 何良辰 24001010908 · 风味手记 */
+:root {
+    --hlc_paper: #f6f3eb;
+    --hlc_ink: #26382d;
+    --hlc_muted: #5d685e;
+    --hlc_line: #cfcfc1;
+    --hlc_red: #a63b21;
+    --hlc_serif: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; color: var(--hlc_ink); background: var(--hlc_paper); font: 16px/1.6 "Microsoft YaHei", sans-serif; }
+p, h1, h2, dl, dd { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #ab532b; outline-offset: 3px; }
+.hlc_shell { width: min(1100px, calc(100% - 64px)); margin-inline: auto; }
+.hlc_bar { border-bottom: 1px solid var(--hlc_line); }
+.hlc_bar_inner, .hlc_brand, nav, .hlc_heading, .hlc_paging, .hlc_controls, .hlc_footer, .hlc_zoomrow { display: flex; align-items: center; }
+.hlc_bar_inner, .hlc_heading, .hlc_paging, .hlc_footer, .hlc_zoomrow { justify-content: space-between; }
+.hlc_bar_inner { min-height: 66px; }
+.hlc_brand { gap: 10px; font: 700 22px var(--hlc_serif); letter-spacing: .08em; }
+.hlc_seal { display: grid; place-items: center; width: 32px; height: 35px; border-radius: 5px 7px 4px 6px; background: var(--hlc_red); color: #fff9eb; font-size: 24px; letter-spacing: 0; }
+nav { gap: 26px; font-size: 14px; }
+nav a { padding: 20px 0 17px; border-bottom: 2px solid transparent; }
+nav a[aria-current] { border-color: var(--hlc_red); color: var(--hlc_red); }
+.hlc_heading { align-items: flex-end; gap: 16px; padding: 36px 0 23px; }
+.hlc_kicker, .hlc_english { font-family: Georgia, serif; }
+.hlc_kicker { color: var(--hlc_red); font: 700 11px/1.5 Georgia, serif; letter-spacing: .21em; }
+h1, h2 { font-family: var(--hlc_serif); }
+h1 { font-size: clamp(32px, 4.5vw, 54px); line-height: 1.25; margin-top: 5px; }
+.hlc_hint, .hlc_footer { color: var(--hlc_muted); font-size: 14px; }
+.hlc_card, .hlc_viewer { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid #c6c2af; border-radius: 8px; background: linear-gradient(115deg, #fcf3df, #f1e7ce); }
+.hlc_card { touch-action: pan-y; user-select: none; }
+.hlc_photo { position: relative; overflow: hidden; min-height: 350px; }
+.hlc_photo::before, .hlc_thumb, .hlc_layer { background-image: url("img/food-atlas.webp"); background-size: 200% 200%; background-repeat: no-repeat; }
+.hlc_photo::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100cqw, 100cqh); aspect-ratio: 1; transform: translate(-50%, -50%); background-position: inherit; }
+.hlc_photo { container-type: size; }
+.hlc_detail, .hlc_viewinfo { padding: clamp(24px, 4vw, 56px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.hlc_origin { color: var(--hlc_red); font-weight: 700; font-size: 13px; letter-spacing: .08em; }
+.hlc_origin::before { content: ""; display: inline-block; width: 24px; height: 2px; background: currentColor; margin-right: 10px; vertical-align: middle; }
+.hlc_detail h2, .hlc_viewinfo h2 { font-size: clamp(35px, 4.6vw, 60px); line-height: 1.2; margin: 12px 0 3px; }
+.hlc_english { color: #766347; font-style: italic; font-size: 22px; }
+.hlc_intro { margin: 16px 0; line-height: 1.85; font-size: 15px; }
+.hlc_facts { width: 100%; border-top: 1px solid #c8c1ab; padding-top: 12px; font-size: 14px; }
+.hlc_facts div { display: flex; gap: 16px; margin-block: 3px; }
+.hlc_facts dt { color: var(--hlc_muted); width: 4.5em; }
+.hlc_viewlink { display: inline-flex; align-items: center; gap: 22px; background: var(--hlc_ink); color: #fffdf1; border-radius: 4px; padding: 9px 17px; margin-top: 21px; font-size: 14px; }
+.hlc_paging { min-height: 72px; gap: 10px; }
+.hlc_controls { gap: 14px; }
+.hlc_controls span { white-space: nowrap; font-size: 14px; font-variant-numeric: tabular-nums; }
+.hlc_controls button { min-width: 44px; height: 44px; background: transparent; border: 1px solid #a9ac9e; border-radius: 50%; font-size: 20px; }
+.hlc_controls button:disabled { opacity: .4; cursor: default; }
+.hlc_directory { border-top: 1px solid var(--hlc_line); padding-top: 20px; }
+.hlc_directory h2 { font-size: 24px; margin-bottom: 12px; }
+.hlc_tiles { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+.hlc_tile { display: flex; align-items: center; padding: 8px; gap: 12px; text-align: left; border: 1px solid var(--hlc_line); background: transparent; border-radius: 6px; }
+.hlc_tile[aria-pressed=true] { border-color: var(--hlc_red); background: #f3e7d7; }
+.hlc_thumb { width: 54px; aspect-ratio: 1; flex: none; border-radius: 3px; }
+.hlc_tile strong, .hlc_tile small { display: block; }
+.hlc_tile small { color: var(--hlc_muted); font-size: 12px; }
+.hlc_footer { margin-top: 36px; padding: 15px 0 28px; border-top: 1px solid var(--hlc_line); font-size: 12px; }
+.hlc_stage { width: 100%; aspect-ratio: 1; position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-touch-callout: none; align-self: center; }
+.hlc_stage:focus-visible, .hlc_card:focus-visible { outline-offset: -4px; }
+.hlc_layer { position: absolute; inset: 0; transform-origin: 0 0; pointer-events: none; }
+.hlc_stage.hlc_enlarged { cursor: grab; }
+.hlc_enlarged:active { cursor: grabbing; }
+.hlc_zoomrow { border-top: 1px solid #c8c1ab; padding-top: 14px; width: 100%; }
+.hlc_zoomrow output { font: 700 22px Georgia,serif; font-variant-numeric: tabular-nums; }
+.hlc_zoomtools { margin: 12px 0; gap: 8px; }
+.hlc_zoomtools button:last-child { border-radius: 22px; padding: 0 16px; font-size: 14px; }
+@media (max-width: 720px) {
+    .hlc_shell { width: calc(100% - 32px); }
+    .hlc_bar_inner { min-height: 54px; }
+    .hlc_brand { font-size: 18px; gap: 6px; }
+    nav { gap: 14px; font-size: 13px; }
+    nav a { padding: 15px 0 13px; }
+    .hlc_heading { display: block; padding: 23px 0 16px; }
+    .hlc_heading .hlc_hint { margin-top: 5px; }
+    .hlc_card, .hlc_viewer { grid-template-columns: 1fr; }
+    .hlc_photo { min-height: 0; aspect-ratio: 1.72; }
+    .hlc_detail, .hlc_viewinfo { padding: 20px; }
+    .hlc_detail h2, .hlc_viewinfo h2 { margin-top: 7px; }
+    .hlc_english { font-size: 18px; }
+    .hlc_intro { margin: 10px 0; }
+    .hlc_viewlink { margin-top: 14px; }
+    .hlc_paging { min-height: 64px; }
+    .hlc_controls { gap: 8px; }
+    .hlc_tiles { grid-template-columns: 1fr 1fr; }
+    .hlc_tile { gap: 8px; }
+    .hlc_thumb { width: 40px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hlc_layer.hlc_animated { transition: transform .25s ease-out; }
+}
